@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mecânia Fácil</title>
+<style>
+:root{--bg:#fff;--page:#f1f2f4;--fg:#000;--card:#fff;--bd:#d0d0d0;--mut:#555;--inv:#000;--invfg:#fff;--c1:#1f77b4;--c2:#2ca02c;--c3:#d62728;--c4:#ff7f0e;--c5:#9467bd}
+:root[data-theme=dark]{--bg:#000;--page:#000;--fg:#f2f2f2;--card:#2b2d30;--bd:#44474b;--mut:#b0b3b8;--inv:#f2f2f2;--invfg:#000}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--fg);font:16px/1.45 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--inv);color:var(--invfg);padding:8px;z-index:99}.skip:focus{left:0}
+button,input,select{font:inherit;color:var(--fg)}
+input,select{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:9px 10px;width:100%;min-height:42px}
+label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:3px}
+.btn{background:var(--inv);color:var(--invfg);border:0;border-radius:6px;padding:9px 14px;cursor:pointer;min-height:42px;font-weight:600}
+.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+.btn.sm{padding:4px 9px;min-height:32px;font-size:.85rem}
+.icon{background:transparent;border:1px solid var(--bd);border-radius:50%;width:42px;height:42px;cursor:pointer;display:grid;place-items:center;color:var(--fg)}
+.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* login */
+#login{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;position:relative}
+#login .tg{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px}
+.lbox{width:min(380px,100%);border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:24px;display:grid;gap:12px}
+.logo{font-size:1.7rem;font-weight:800;letter-spacing:-.5px;margin:0}.logo span{display:inline-block;background:var(--inv);color:var(--invfg);padding:0 8px;border-radius:6px;margin-left:4px}
+.err{color:var(--c3);font-size:.9rem;min-height:1.2em;margin:0}
+small.f{color:var(--mut);text-align:center;font-size:.78rem}
+/* app */
+#app{display:none;height:100dvh;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--bd);background:var(--card)}
+header h1{font-size:1.15rem;margin:0;flex:1}
+#nav{position:fixed;top:0;left:0;bottom:0;width:min(290px,85vw);background:var(--card);border-right:1px solid var(--bd);transform:translateX(-105%);transition:transform .2s;z-index:30;padding:16px 10px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+#nav.open{transform:none}
+#nav button{text-align:left;background:transparent;border:0;border-radius:6px;padding:11px 12px;cursor:pointer}
+#nav button[aria-current=page]{background:var(--inv);color:var(--invfg);font-weight:700}
+#ov{display:none;position:fixed;inset:0;background:#0008;z-index:20}#ov.on{display:block}
+main{overflow:auto;padding:16px;scroll-behavior:smooth}
+main h2{margin:0 0 12px}
+footer{border-top:1px solid var(--bd);background:var(--card);padding:6px 12px;font-size:.75rem;color:var(--mut);text-align:center;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+footer button{background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit;font-size:inherit;padding:2px 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.box{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:14px;margin-bottom:14px}
+.kpi b{display:block;font-size:1.5rem}.kpi span{color:var(--mut);font-size:.85rem}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{background:var(--card)}
+td input{min-width:100px;padding:5px;min-height:32px}
+.tag{padding:2px 8px;border-radius:99px;font-size:.78rem;font-weight:700;color:#fff}
+.Pago{background:var(--c2)}.Pendente{background:var(--c4)}.Cancelado{background:var(--c3)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}.row>div{flex:1 1 150px}.row>.btn{flex:0 0 auto}
+canvas{width:100%;height:230px;display:block}
+#top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:56px;display:none;z-index:15;background:var(--inv);color:var(--invfg);border-color:var(--inv)}
+#modal{display:none;position:fixed;inset:0;background:#000a;z-index:50;align-items:center;justify-content:center;padding:16px}
+#modal.on{display:flex}#mb{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:20px;max-width:560px;width:100%;max-height:85dvh;overflow:auto}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+
+:root{--hl:#000;--hlfg:#fff}:root[data-theme=dark]{--hl:#3a3d42;--hlfg:#f2f2f2}
+main{background:var(--page)}th{background:var(--page)}
+.box{border-radius:12px;box-shadow:0 1px 3px #0001}
+body:not(.in) #nav{display:none}
+.brand{font-weight:800;font-size:1.25rem;padding:4px 12px 10px}.brand span{background:var(--inv);color:var(--invfg);padding:0 6px;border-radius:6px;margin-left:3px}
+.grp{font-size:.74rem;color:var(--mut);padding:14px 12px 4px}
+#nav button{display:flex;align-items:center;gap:10px}
+#nav button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pro{margin-top:auto;border:1px solid var(--bd);border-radius:12px;padding:14px;background:var(--page);font-size:.85rem}.pro b{display:block;margin-bottom:4px}.pro p{margin:0 0 10px;color:var(--mut)}
+#nav .pro button{background:var(--inv);color:var(--invfg);justify-content:center;width:100%;font-weight:600}
+.pg{flex:1;min-width:0}.pg h1{font-size:1.1rem;margin:0}.pg small{color:var(--mut)}.sch{flex:0 1 260px;width:auto;border-radius:99px}
+.kpi{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}
+.kpi .ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;grid-row:span 2}
+.bar{grid-column:1/-1;height:4px;background:var(--bd);border-radius:4px;margin-top:12px}.bar i{display:block;height:100%;border-radius:4px}
+.main2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.hl{background:var(--hl);color:var(--hlfg);border-color:var(--hl)}.hl .legend{color:var(--hlfg)}
+.li{display:flex;justify-content:space-between;gap:8px;background:var(--bg);color:var(--fg);border-radius:8px;padding:8px 10px;margin-top:8px}.li small{display:block;color:var(--mut)}
+@media(max-width:899px){.main2{grid-template-columns:1fr}.sch{display:none}}
+@media(min-width:900px){#nav{transform:none;width:250px}#app{margin-left:250px}body.nc #nav{transform:translateX(-105%)}body.nc #app{margin-left:0}#ov{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<section id="login" aria-label="Acesso ao sistema">
+  <button class="icon tg" data-theme-btn aria-label="Alternar tema claro/escuro"></button>
+  <h1 class="logo">Mecânia<span>Fácil</span></h1>
+  <form class="lbox" id="lf" autocomplete="off">
+    <div><label for="u">Usuário</label><input id="u" autocomplete="off" required></div>
+    <div><label for="p">Senha</label><input id="p" type="password" autocomplete="off" required></div>
+    <p class="err" id="le" role="alert"></p>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <small class="f">Desenvolvedor: Cleilton Nascimento · Direitos reservados</small>
+</section>
+
+<div id="app">
+  <header>
+    <button class="icon" id="hb" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="pg"><h1 id="pt">Mecânia Fácil</h1><small id="bc2">Início</small></div>
+    <input class="sch" id="gs" type="search" placeholder="Buscar atendimentos…" aria-label="Buscar atendimentos">
+    <button class="icon" data-theme-btn aria-label="Alternar tema claro/escuro"></button>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    © Cleilton Nascimento — Direitos reservados ·
+    <button data-pol="priv">Política de Privacidade</button>·<button data-pol="uso">Política de Uso</button>
+  </footer>
+</div>
+<nav id="nav" aria-label="Menu principal"></nav><div id="ov"></div>
+<button class="icon" id="top" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="modal" role="dialog" aria-modal="true"><div id="mb"></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>';
+const MOON='<svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* tema */
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('mf_tema',t)}catch(e){}
+ document.querySelectorAll('[data-theme-btn]').forEach(b=>b.innerHTML=t==='dark'?SUN:MOON);if(cur&&$('#app').style.display==='grid')draw()}
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+let sv=null;try{sv=localStorage.getItem('mf_tema')}catch(e){}
+let cur=null;setTheme(sv||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+
+/* dados */
+const KEYS=['atendentes','clientes','responsaveis','atendimentos','despesas'];
+let DB={atendentes:[],clientes:[],responsaveis:[],atendimentos:[],despesas:[]};
+try{const s=localStorage.getItem('mf_db');if(s)DB=Object.assign(DB,JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem('mf_db',JSON.stringify(DB))}catch(e){alert('Não foi possível salvar os dados neste navegador.')}};
+
+/* login: credenciais não aparecem em nenhum lugar da interface */
+const _u=String.fromCharCode(97,100,109,105,110),_p=String.fromCharCode(49,50,51,52,53,54);
+$('#lf').onsubmit=e=>{e.preventDefault();
+ if($('#u').value.trim().toLowerCase()===_u&&$('#p').value===_p){$('#login').style.display='none';document.body.classList.add('in');$('#app').style.display='grid';$('#p').value='';$('#le').textContent='';go('dash')}
+ else{$('#le').textContent='Usuário ou senha inválidos.';$('#p').value='';$('#p').focus()}};
+
+/* entidades */
+const STS=['Pendente','Pago','Cancelado'];
+const E={
+ atendentes:{t:'Cadastro de atendente',f:[['nome','Nome'],['telefone','Telefone','tel'],['email','E-mail','email']]},
+ clientes:{t:'Cadastro de clientes',f:[['cnpj','CNPJ / CPF'],['nome','Nome / Razão social'],['telefone','Telefone','tel'],['email','E-mail','email'],['endereco','Endereço']],cnpj:1},
+ responsaveis:{t:'Responsável pelo atendimento',f:[['nome','Nome'],['cargo','Cargo / Função'],['telefone','Telefone','tel']]},
+ atendimentos:{t:'Atendimentos',f:[['data','Data','date'],['cliente','Cliente','ref:clientes'],['responsavel','Responsável','ref:responsaveis'],['atendente','Atendente','ref:atendentes'],['servico','Serviço / Veículo'],['valor','Valor cobrado (R$)','number'],['custo','Custo (R$)','number'],['pago','Valor pago (R$)','number'],['status','Status','list']],filtro:1},
+ despesas:{t:'Contas a pagar',f:[['descricao','Descrição'],['venc','Vencimento','date'],['valor','Valor (R$)','number'],['status','Status','list']],filtro:1}
+};
+const nm=(k,id)=>(DB[k].find(x=>x.id===id)||{}).nome||'—';
+const val=(k,r,f)=>f[2]&&f[2].startsWith('ref:')?nm(f[2].slice(4),r[f[0]]):f[2]==='number'?brl(r[f[0]]):f[2]==='date'?(r[f[0]]||'').split('-').reverse().join('/'):f[0]==='status'?`<span class="tag ${r.status}">${r.status}</span>`:esc(r[f[0]]);
+let edit=null,flt={};
+
+function field(f,v=''){const [k,l,t]=f,id='f_'+k;let i;
+ if(t&&t.startsWith('ref:'))i=`<select id="${id}" required><option value="">Selecione</option>${DB[t.slice(4)].map(o=>`<option value="${o.id}" ${o.id===v?'selected':''}>${esc(o.nome)}</option>`).join('')}</select>`;
+ else if(t==='list')i=`<select id="${id}">${STS.map(s=>`<option ${s===v?'selected':''}>${s}</option>`).join('')}</select>`;
+ else i=`<input id="${id}" type="${t||'text'}" ${t==='number'?'step="0.01" min="0"':''} value="${esc(v)}" ${['nome','descricao','servico'].includes(k)?'required':''}>`;
+ return `<div><label for="${id}">${l}</label>${i}</div>`}
+
+function pageEntity(k){const c=E[k],ed=DB[k].find(x=>x.id===edit)||{};
+ let h=`<h2>${c.t}</h2><form class="box" id="ef"><div class="grid">${c.f.map(f=>field(f,ed[f[0]]??(f[2]==='list'?'Pendente':''))).join('')}</div>`;
+ if(c.cnpj)h+=`<div class="row"><div><label><input type="checkbox" id="lgpd" style="width:auto;min-height:0"> Declaro ter base legal (LGPD) para tratar estes dados.</label></div><button type="button" class="btn sec" id="bc">Consultar CNPJ na Receita Federal</button></div><p id="cm" role="status" class="err" style="color:var(--mut)"></p>`;
+ h+=`<button class="btn" type="submit">${edit?'Salvar alteração':'Cadastrar'}</button> ${edit?'<button type="button" class="btn sec" id="cx">Cancelar</button>':''}</form>`;
+ if(c.filtro)h+=filtros(k);
+ h+=`<div id="tb"></div>`;$('#main').innerHTML=h;tabela(k);
+ $('#ef').onsubmit=e=>{e.preventDefault();const o={};c.f.forEach(f=>o[f[0]]=$('#f_'+f[0]).value);
+  ['valor','custo','pago'].forEach(n=>{if(n in o)o[n]=+o[n]||0});
+  if(edit)Object.assign(ed,o);else DB[k].push({id:uid(),...o});save();edit=null;pageEntity(k)};
+ if($('#cx'))$('#cx').onclick=()=>{edit=null;pageEntity(k)};
+ if($('#bc'))$('#bc').onclick=consultaCNPJ;
+ document.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{flt[i.dataset.f]=i.value;tabela(k)})}
+
+function filtros(k){const st=`<div><label for="fs">Status</label><select id="fs" data-f="st"><option value="">Todos</option>${STS.map(s=>`<option ${flt.st===s?'selected':''}>${s}</option>`).join('')}</select></div>`;
+ return `<div class="box"><strong>Filtrar ${k==='atendimentos'?'detalhes do atendimento':'contas'}</strong><div class="row" style="margin-top:8px"><div><label for="fq">Busca livre</label><input id="fq" data-f="q" value="${esc(flt.q||'')}"></div>${st}<div><label for="fa">De</label><input id="fa" type="date" data-f="a" value="${flt.a||''}"></div><div><label for="fb">Até</label><input id="fb" type="date" data-f="b" value="${flt.b||''}"></div></div></div>`}
+
+function filtrar(k){return DB[k].filter(r=>{const d=r.data||r.venc||'';
+ if(flt.st&&r.status!==flt.st)return false;if(flt.a&&d<flt.a)return false;if(flt.b&&d>flt.b)return false;
+ if(flt.q){const t=E[k].f.map(f=>val(k,r,f)).join(' ').toLowerCase();if(!t.includes(flt.q.toLowerCase()))return false}return true})}
+
+function tabela(k){const c=E[k],rows=E[k].filtro?filtrar(k):DB[k];
+ $('#tb').innerHTML=`<div class="tw"><table><caption class="sr" style="position:absolute;left:-999px">${c.t}</caption><thead><tr>${c.f.map(f=>`<th scope="col">${f[1]}</th>`).join('')}<th scope="col">Ações</th></tr></thead><tbody>${rows.map(r=>`<tr>${c.f.map(f=>`<td>${val(k,r,f)}</td>`).join('')}<td><button class="btn sm sec" data-e="${r.id}">Editar</button> <button class="btn sm sec" data-d="${r.id}">Excluir</button></td></tr>`).join('')||`<tr><td colspan="${c.f.length+1}">Nenhum registro.</td></tr>`}</tbody></table></div>`;
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{edit=b.dataset.e;pageEntity(k);scrollTo0()});
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Excluir este registro?')){DB[k]=DB[k].filter(x=>x.id!==b.dataset.d);save();tabela(k)}})}
+
+/* CNPJ: consulta pública de dados cadastrais de pessoa jurídica (BrasilAPI, base da Receita Federal) */
+async function consultaCNPJ(){const m=$('#cm'),n=$('#f_cnpj').value.replace(/\D/g,'');
+ if(!$('#lgpd').checked){m.textContent='Marque a declaração de base legal (LGPD) antes de consultar.';return}
+ if(n.length!==14){m.textContent='Informe um CNPJ com 14 dígitos.';return}
+ m.textContent='Consultando…';
+ try{const r=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+n);if(!r.ok)throw 0;const d=await r.json();
+  $('#f_nome').value=d.razao_social||d.nome_fantasia||'';$('#f_telefone').value=d.ddd_telefone_1||'';$('#f_email').value=d.email||'';
+  $('#f_endereco').value=[d.descricao_tipo_de_logradouro,d.logradouro,d.numero,d.bairro,d.municipio,d.uf,d.cep].filter(Boolean).join(', ');
+  m.textContent='Dados importados. Revise antes de cadastrar.'}
+ catch(e){m.textContent='Não foi possível consultar agora. Verifique o CNPJ e a conexão com a internet.'}}
+
+/* relatórios */
+const sum=(a,f)=>a.reduce((s,x)=>s+(+x[f]||0),0);
+function totais(){const at=DB.atendimentos.filter(a=>a.status!=='Cancelado'),ds=DB.despesas.filter(d=>d.status!=='Cancelado');
+ const rec=sum(at,'pago'),cus=sum(at,'custo'),des=sum(ds,'valor');return{rec,cus,des,luc:rec-cus-des,aber:sum(at,'valor')-rec,pend:sum(DB.despesas.filter(d=>d.status==='Pendente'),'valor')}}
+function pageDash(){const t=totais(),tot=t.rec+t.aber,p=(a,b)=>Math.max(0,Math.min(100,b>0?a/b*100:0));
+ const K=[['Receita recebida',t.rec,'--c2',p(t.rec,tot),'<path d="M12 2v20M17 6H9a3 3 0 000 6h6a3 3 0 010 6H6"/>'],['Custos dos serviços',t.cus,'--c4',p(t.cus,t.rec),'<path d="M14 7l3-3 3 3-3 3zM3 21l10-10"/>'],['Despesas',t.des,'--c3',p(t.des,t.rec),'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>'],['Lucro líquido',t.luc,'--c1',p(t.luc,t.rec),'<path d="M3 17l6-6 4 4 8-8"/>'],['A receber',t.aber,'--c5',p(t.aber,tot),'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['Contas pendentes',t.pend,'--c4',p(t.pend,t.des),'<path d="M12 3l10 18H2z"/><path d="M12 10v5"/>']];
+ const ult=DB.atendimentos.slice(-3).reverse();
+ $('#main').innerHTML=`<div class="grid">${K.map(x=>`<div class="box kpi" style="margin:0"><div class="ic" style="color:var(${x[2]})"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x[4]}</svg></div><b>${brl(x[1])}</b><span>${x[0]}</span><div class="bar" role="img" aria-label="${Math.round(x[3])}%"><i style="width:${x[3]}%;background:var(${x[2]})"></i></div></div>`).join('')}</div>
+ <div class="main2"><div class="box"><strong>Registro mensal: receita, custo e despesa</strong><canvas id="c1" role="img" aria-label="Gráfico de barras mensal"></canvas><div class="legend"><span><i style="background:var(--c2)"></i>Receita</span><span><i style="background:var(--c4)"></i>Custo</span><span><i style="background:var(--c3)"></i>Despesa</span></div></div>
+ <div class="box hl"><span>Total recebido</span><b style="display:block;font-size:1.7rem">${brl(t.rec)}</b><canvas id="c2" style="height:180px" role="img" aria-label="Gráfico de rosca por status"></canvas><div class="legend"><span><i style="background:var(--c2)"></i>Pago</span><span><i style="background:var(--c4)"></i>Pendente</span><span><i style="background:var(--c3)"></i>Cancelado</span></div>${ult.map(a=>`<div class="li"><span>${esc(a.servico)}<small>${esc(nm('clientes',a.cliente))}</small></span><b>${brl(a.valor)}</b></div>`).join('')}</div></div>`;draw()}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function cv(id){const c=$(id);if(!c)return null;const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);return[x,r.width,r.height]}
+function draw(){if(!$('#c1'))return;const fg=css('--fg'),bd=css('--bd');
+ let [x,w,h]=cv('#c1');const m={};
+ DB.atendimentos.filter(a=>a.status!=='Cancelado').forEach(a=>{const k=(a.data||'').slice(0,7);if(k){(m[k]=m[k]||[0,0,0])[0]+=+a.pago||0;m[k][1]+=+a.custo||0}});
+ DB.despesas.filter(d=>d.status!=='Cancelado').forEach(d=>{const k=(d.venc||'').slice(0,7);if(k)(m[k]=m[k]||[0,0,0])[2]+=+d.valor||0});
+ const ks=Object.keys(m).sort().slice(-6),mx=Math.max(1,...ks.flatMap(k=>m[k])),cols=[css('--c2'),css('--c4'),css('--c3')];
+ x.strokeStyle=bd;for(let i=0;i<5;i++){const y=h-24-(h-50)*i/4;x.beginPath();x.moveTo(30,y);x.lineTo(w,y);x.stroke()}x.fillStyle=fg;x.font='11px sans-serif';
+ if(!ks.length)x.fillText('Sem dados ainda. Cadastre atendimentos e contas.',40,h/2);
+ ks.forEach((k,i)=>{const gw=(w-40)/ks.length;m[k].forEach((v,j)=>{const bh=(h-50)*v/mx,bw=Math.min(24,gw/4);x.fillStyle=cols[j];x.fillRect(36+i*gw+j*(bw+2),h-24-bh,bw,bh)});x.fillStyle=fg;x.fillText(k.split('-').reverse().join('/'),36+i*gw,h-8)});
+ [x,w,h]=cv('#c2');const cn=STS.map(s=>DB.atendimentos.filter(a=>a.status===s).length),tot=cn.reduce((a,b)=>a+b,0),sc=[css('--c4'),css('--c2'),css('--c3')];
+ const cx=w/2,cy=h/2,r=Math.min(cx,cy)-8;
+ if(!tot){x.fillStyle=css('--hlfg');x.font='12px sans-serif';x.fillText('Sem atendimentos.',cx-50,cy);return}
+ let a=-Math.PI/2;cn.forEach((n,i)=>{const e=a+2*Math.PI*n/tot;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,r,a,e);x.fillStyle=sc[i];x.fill();a=e});
+ x.beginPath();x.arc(cx,cy,r*.55,0,7);x.fillStyle=css('--hl');x.fill();x.fillStyle=css('--hlfg');x.font='bold 18px sans-serif';x.textAlign='center';x.fillText(tot,cx,cy+6)}
+addEventListener('resize',()=>{if($('#c1'))draw()});
+
+function pageRel(){const at=filtrar2('atendimentos'),ds=filtrar2('despesas');
+ $('#main').innerHTML=`<h2>Relatório gerencial</h2><div class="row"><div><label for="rs">Filtrar status</label><select id="rs"><option value="">Todos</option>${STS.map(s=>`<option ${flt.rs===s?'selected':''}>${s}</option>`).join('')}</select></div><button class="btn" id="xc">Exportar CSV</button><button class="btn sec" id="xp">Exportar PDF</button></div>
+ <div class="box"><strong>Valor pago pelo serviço (editável)</strong><div class="tw" style="margin-top:8px"><table><thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Cobrado</th><th>Valor pago</th><th>Status</th></tr></thead><tbody>${at.map(a=>`<tr><td>${val('atendimentos',a,E.atendimentos.f[0])}</td><td>${esc(nm('clientes',a.cliente))}</td><td>${esc(a.servico)}</td><td>${brl(a.valor)}</td><td><input type="number" step="0.01" min="0" aria-label="Valor pago" data-p="${a.id}" value="${a.pago||0}"></td><td><span class="tag ${a.status}">${a.status}</span></td></tr>`).join('')||'<tr><td colspan="6">Nenhum registro.</td></tr>'}</tbody></table></div></div>
+ <div class="box"><strong>Contas a pagar</strong><div class="tw" style="margin-top:8px"><table><thead><tr><th>Vencimento</th><th>Descrição</th><th>Valor</th><th>Status</th></tr></thead><tbody>${ds.map(d=>`<tr><td>${val('despesas',d,E.despesas.f[1])}</td><td>${esc(d.descricao)}</td><td>${brl(d.valor)}</td><td><select aria-label="Status" data-s="${d.id}">${STS.map(s=>`<option ${s===d.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="4">Nenhum registro.</td></tr>'}</tbody></table></div></div>`;
+ $('#rs').onchange=e=>{flt.rs=e.target.value;pageRel()};
+ document.querySelectorAll('[data-p]').forEach(i=>i.onchange=()=>{DB.atendimentos.find(a=>a.id===i.dataset.p).pago=+i.value||0;save()});
+ document.querySelectorAll('[data-s]').forEach(i=>i.onchange=()=>{DB.despesas.find(a=>a.id===i.dataset.s).status=i.value;save();pageRel()});
+ $('#xc').onclick=()=>exp('csv',at,ds);$('#xp').onclick=()=>exp('pdf',at,ds)}
+const filtrar2=k=>DB[k].filter(r=>!flt.rs||r.status===flt.rs);
+function exp(t,at,ds){const A=at.map(a=>['Atendimento',a.data,nm('clientes',a.cliente),a.servico,a.valor,a.custo,a.pago,a.status]),D=ds.map(d=>['Conta a pagar',d.venc,'',d.descricao,d.valor,'','',d.status]);
+ const hd=['Tipo','Data','Cliente','Descrição','Valor','Custo','Valor pago','Status'],all=[hd,...A,...D];
+ if(t==='csv'){const s=all.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');dl('relatorio-mecania-facil.csv','\ufeff'+s,'text/csv;charset=utf-8')}
+ else{const w=open('','_blank');if(!w){alert('Permita pop-ups para gerar o PDF.');return}
+  const T=totais();w.document.write(`<html lang="pt-BR"><title>Relatório Mecânia Fácil</title><style>body{font:13px sans-serif;margin:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #888;padding:4px 6px;text-align:left}</style><h2>Mecânia Fácil — Relatório gerencial</h2><p>Receita: ${brl(T.rec)} · Custos: ${brl(T.cus)} · Despesas: ${brl(T.des)} · Lucro: ${brl(T.luc)}</p><table>${all.map((r,i)=>'<tr>'+r.map(c=>`<${i?'td':'th'}>${esc(c)}</${i?'td':'th'}>`).join('')+'</tr>').join('')}</table><p>Desenvolvedor: Cleilton Nascimento — Direitos reservados.</p>`);w.document.close();setTimeout(()=>w.print(),300)}}
+function dl(n,c,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* backup */
+const bkInfo=()=>{try{return localStorage.getItem('mf_bk_t')}catch(e){return null}};
+function autoBackup(){try{localStorage.setItem('mf_bk',JSON.stringify(DB));localStorage.setItem('mf_bk_t',new Date().toLocaleString('pt-BR'))}catch(e){}}
+setInterval(()=>{if($('#app').style.display==='grid'){autoBackup();if(cur==='bk')pageBk()}},3600000);
+function pageBk(){$('#main').innerHTML=`<h2>Backup</h2><div class="box"><p>Backup automático a cada hora enquanto o sistema estiver aberto. Último: <strong>${bkInfo()||'nenhum ainda'}</strong></p><div class="row"><button class="btn" id="b1">Fazer backup agora</button><button class="btn sec" id="b2">Baixar arquivo de backup</button><button class="btn sec" id="b3">Restaurar último backup automático</button></div><div><label for="b4">Restaurar de arquivo (.json)</label><input type="file" id="b4" accept=".json"></div></div>`;
+ $('#b1').onclick=()=>{autoBackup();pageBk()};$('#b2').onclick=baixaBk;
+ $('#b3').onclick=()=>{try{const s=localStorage.getItem('mf_bk');if(!s)return alert('Nenhum backup automático encontrado.');if(confirm('Substituir os dados atuais pelo último backup?')){DB=Object.assign({atendentes:[],clientes:[],responsaveis:[],atendimentos:[],despesas:[]},JSON.parse(s));save();alert('Dados restaurados.')}}catch(e){alert('Falha ao restaurar.')}};
+ $('#b4').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!KEYS.some(k=>Array.isArray(d[k])))throw 0;if(confirm('Substituir os dados atuais?')){DB=Object.assign(DB,d);save();alert('Dados restaurados.')}}catch(x){alert('Arquivo inválido.')}};r.readAsText(f)}}
+const baixaBk=()=>dl('backup-mecania-facil-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(DB),'application/json');
+
+/* menu, navegação, saída */
+const MENU=[['_','Principal'],['dash','Relatório total'],['_','Cadastros'],['atendentes','Cadastro de atendente'],['clientes','Cadastro de clientes'],['responsaveis','Cadastro do responsável'],['_','Operação'],['atendimentos','Filtro de atendimentos'],['despesas','Contas a pagar'],['_','Gestão'],['rel','Relatório gerencial'],['bk','Backup'],['sair','Sair do sistema']];
+const IC={dash:'<path d="M3 12l9-9 9 9M5 10v10h14V10"/>',atendentes:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',clientes:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M17 4.5a3.5 3.5 0 010 7M22 20c0-2.5-1.5-4-4-5"/>',responsaveis:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c1-2 2.5-2.5 4-2.5s3 .5 4 2.5"/>',atendimentos:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 2h6v4H9zM9 12h6M9 16h6"/>',despesas:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',rel:'<path d="M5 20V10M12 20V4M19 20v-7"/>',bk:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',sair:'<path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/>'};
+$('#nav').innerHTML='<div class="brand">Mecânia<span>Fácil</span></div>'+MENU.map(m=>m[0]==='_'?`<div class="grp">${m[1]}</div>`:`<button data-go="${m[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[m[0]]}</svg>${m[1]}</button>`).join('')+'<div class="pro"><b>Backup de dados</b><p>Proteja seus cadastros e relatórios.</p><button data-go="bk">Abrir backup</button></div>';
+const menu=o=>{$('#nav').classList.toggle('open',o);$('#ov').classList.toggle('on',o);$('#hb').setAttribute('aria-expanded',o);$('#hb').setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
+$('#hb').onclick=()=>{if(innerWidth>=900){document.body.classList.toggle('nc');setTimeout(()=>{if($('#c1'))draw()},60)}else menu(!$('#nav').classList.contains('open'))};
+$('#gs').onkeydown=e=>{if(e.key==='Enter'){go('atendimentos');flt.q=e.target.value;$('#fq').value=e.target.value;tabela('atendimentos')}};$('#ov').onclick=()=>menu(false);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{menu(false);b.dataset.go==='sair'?sair():go(b.dataset.go)});
+function go(p){cur=p;edit=null;flt={};const lb=(MENU.find(m=>m[0]===p)||[])[1]||'';$('#pt').textContent=lb;$('#bc2').textContent='Início / '+lb;document.querySelectorAll('#nav button').forEach(b=>b.removeAttribute('aria-current'));const b=$(`[data-go="${p}"]`);if(b)b.setAttribute('aria-current','page');
+ p==='dash'?pageDash():p==='rel'?pageRel():p==='bk'?pageBk():pageEntity(p);scrollTo0();$('#main').focus({preventScroll:true})}
+function modal(h){$('#mb').innerHTML=h;$('#modal').classList.add('on');const f=$('#mb button');if(f)f.focus()}
+const close=()=>$('#modal').classList.remove('on');
+function sair(){modal(`<h2 style="margin-top:0">Sair do sistema</h2><p>Deseja realizar o backup antes de sair?</p><div class="row"><button class="btn" id="ys">Sim</button><button class="btn sec" id="no">Não</button></div>`);
+ const fim=()=>{close();$('#app').style.display='none';document.body.classList.remove('in');$('#login').style.display='flex';$('#u').value='';$('#u').focus()};
+ $('#ys').onclick=()=>{autoBackup();baixaBk();fim()};$('#no').onclick=fim}
+document.querySelectorAll('[data-pol]').forEach(b=>b.onclick=()=>modal(b.dataset.pol==='priv'
+ ?`<h2 style="margin-top:0">Política de Privacidade</h2><p>Os dados cadastrados (clientes, atendentes, responsáveis, atendimentos e finanças) ficam armazenados somente neste dispositivo, no navegador. Não são enviados a terceiros, exceto na consulta opcional de CNPJ, que usa dados públicos de empresas.</p><p>O tratamento de dados pessoais deve seguir a Lei Geral de Proteção de Dados (Lei 13.709/2018), com finalidade, necessidade e consentimento ou outra base legal. O titular pode solicitar correção ou exclusão de seus dados ao responsável pela oficina.</p><button class="btn" onclick="close_()">Fechar</button>`
+ :`<h2 style="margin-top:0">Política de Uso</h2><p>O acesso é restrito a usuários autorizados. As credenciais são pessoais e intransferíveis. Mantenha backups periódicos, pois os dados dependem do armazenamento do navegador.</p><p>O software Mecânia Fácil foi desenvolvido por Cleilton Nascimento, que reserva todos os direitos. É vedada a cópia, redistribuição ou modificação sem autorização.</p><button class="btn" onclick="close_()">Fechar</button>`));
+window.close_=close;
+$('#modal').onclick=e=>{if(e.target.id==='modal')close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();menu(false)}});
+
+/* voltar ao topo */
+const scrollTo0=()=>$('#main').scrollTo({top:0});
+$('#main').addEventListener('scroll',()=>{$('#top').style.display=$('#main').scrollTop>200?'grid':'none'});
+$('#top').onclick=scrollTo0;
+</script>
+</body>
+</html>
